@@ -28,17 +28,20 @@ for prompt in prompts:
     messages = [message]
 
     response = client.chat.completions.create(
-        model=model, messages=messages, max_tokens=50
+        model=model, messages=messages, max_tokens=300
     )
     usage = response.usage
     print(
         f"Prompt: {prompt} Input tokens: {usage.prompt_tokens}, Output tokens: {usage.completion_tokens}, Total tokens: {usage.total_tokens} Finish Reason: {response.choices[0].finish_reason}"
     )
 
+    # # print(response)
 
-# print(response)
+    # print("#########################################")
 
-# print("#########################################")
-
-# answer = response.choices[0].message.content
-# print(answer)
+    # answer = response.choices[0].message.content
+    # print(answer)
+    print("Finish Reason:", response.choices[0].finish_reason)
+    # print("Message:", response.choices[0].message)
+    print("Content:", repr(response.choices[0].message.content))
+    print("Usage:", response.usage)

@@ -14,7 +14,7 @@ client = Groq(api_key=my_api_key)
 
 model = os.getenv("GROQ_MODEL_ID")
 role = "user"
-prompt = "do u have any info of wasif hussain from kolkata from internet"
+prompt = "Explain ai Agents in 60 words"
 message = {"role": role, "content": prompt}
 messages = [message]
 

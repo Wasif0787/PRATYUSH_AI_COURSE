@@ -70,5 +70,4 @@ dist/
 # uv
 # =========================
 .uv/
-/week2/day8
 /steps.txt

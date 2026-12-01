@@ -17,7 +17,7 @@ role = "user"
 prompt = "Suggest a name for my food company"
 message_system = {
     "role": "system",
-    "content": "You are a brand manager who suggest name for food company, name shoukd be in one word, suggest one name only",
+    "content": "You are a brand manager who suggest name for food company, name should be in one word, suggest one name only",
 }
 message = {"role": role, "content": prompt}
 messages = [message_system, message]
