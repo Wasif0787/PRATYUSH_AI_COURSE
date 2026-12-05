@@ -21,7 +21,7 @@ from groq import Groq
 import json
 
 # Load variables from .env
-load_dotenv()
+load_dotenv(override=True)
 
 
 QDRANT_URL = os.getenv("QDRANT_URL")
@@ -30,11 +30,20 @@ GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 GROQ_MODEL = os.getenv("GROQ_MODEL_ID")
 
 
+print("Environment variables loaded:")
+print(f"QDRANT_URL: {QDRANT_URL}")
+print(f"QDRANT_API_KEY: {QDRANT_API_KEY}")
+print(f"GROQ_API_KEY: {GROQ_API_KEY}")
+print(f"GROQ_MODEL: {GROQ_MODEL}")
+
+
 # ============================================================
 # PART 2 — CONNECT TO QDRANT
 # ============================================================
 
 client = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY)
+
+print("Qdrant client created.")
 
 print("Connected to Qdrant Cloud!")
 

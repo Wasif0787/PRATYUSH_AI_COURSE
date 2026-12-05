@@ -1,0 +1,1357 @@
+[
+    {
+        "id": 1,
+        "category": "1. Basic profile",
+        "question": "Who is Wasif Hussain?",
+        "expected": "Software Engineer at TCS",
+        "expect_found": true,
+        "must": [
+            [
+                "software engineer"
+            ],
+            [
+                "tcs|tata consultancy"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "Wasif Hussain is a software engineer who graduated with a B.Tech in Computer Science and Engineering from Aliah University, Kolkata (June 2024, CGPA 8.64/10). He began his career as a Full‑Stack Developer Intern at Solvative (July 2024 – November 2024) and has been working as a Software Engineer at Tata Consultancy Services (TCS) since April 2025, focusing on full‑stack web development, frontend and backend engineering, API integration, database management, and application performance optimization. His professional interests include scalable application architecture, frontend performance, backend systems, Generative AI, AI agents, and intelligent automation.",
+        "sources": [
+            {
+                "category": "profile",
+                "score": 0.698,
+                "title": "Wasif Hussain - Overview"
+            },
+            {
+                "category": "education",
+                "score": 0.572,
+                "title": "Wasif Hussain - Education"
+            },
+            {
+                "category": "experience",
+                "score": 0.572,
+                "title": "Wasif Hussain - Work Experience Timeline and Total Experience"
+            },
+            {
+                "category": "experience",
+                "score": 0.53,
+                "title": "Wasif Hussain - Current Role at TCS"
+            },
+            {
+                "category": "interests",
+                "score": 0.491,
+                "title": "Wasif Hussain - Professional Interests"
+            }
+        ],
+        "top_score": 0.698,
+        "seconds": 2.31
+    },
+    {
+        "id": 2,
+        "category": "1. Basic profile",
+        "question": "Where does Wasif currently work?",
+        "expected": "Tata Consultancy Services",
+        "expect_found": true,
+        "must": [
+            [
+                "tata consultancy|tcs"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "He currently works at Tata Consultancy Services (TCS).",
+        "sources": [
+            {
+                "category": "profile",
+                "score": 0.524,
+                "title": "Wasif Hussain - Overview"
+            },
+            {
+                "category": "experience",
+                "score": 0.508,
+                "title": "Wasif Hussain - Current Role at TCS"
+            },
+            {
+                "category": "experience",
+                "score": 0.433,
+                "title": "Wasif Hussain - Work Experience Timeline and Total Experience"
+            },
+            {
+                "category": "interests",
+                "score": 0.426,
+                "title": "Wasif Hussain - Professional Interests"
+            },
+            {
+                "category": "education",
+                "score": 0.4,
+                "title": "Wasif Hussain - Education"
+            }
+        ],
+        "top_score": 0.524,
+        "seconds": 1.06
+    },
+    {
+        "id": 3,
+        "category": "1. Basic profile",
+        "question": "When did Wasif join TCS?",
+        "expected": "April 2025",
+        "expect_found": true,
+        "must": [
+            [
+                "april\\s+2025"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "Wasif joined Tata Consultancy Services (TCS) in **April 2025**.",
+        "sources": [
+            {
+                "category": "profile",
+                "score": 0.573,
+                "title": "Wasif Hussain - Overview"
+            },
+            {
+                "category": "experience",
+                "score": 0.522,
+                "title": "Wasif Hussain - Work Experience Timeline and Total Experience"
+            },
+            {
+                "category": "experience",
+                "score": 0.51,
+                "title": "Wasif Hussain - Current Role at TCS"
+            },
+            {
+                "category": "education",
+                "score": 0.427,
+                "title": "Wasif Hussain - Education"
+            },
+            {
+                "category": "experience",
+                "score": 0.426,
+                "title": "Wasif Hussain - Solvative Internship"
+            }
+        ],
+        "top_score": 0.573,
+        "seconds": 0.69
+    },
+    {
+        "id": 4,
+        "category": "1. Basic profile",
+        "question": "Where did Wasif complete his B.Tech?",
+        "expected": "Aliah University",
+        "expect_found": true,
+        "must": [
+            [
+                "aliah"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "Aliah University in Kolkata.",
+        "sources": [
+            {
+                "category": "education",
+                "score": 0.622,
+                "title": "Wasif Hussain - Education"
+            },
+            {
+                "category": "profile",
+                "score": 0.569,
+                "title": "Wasif Hussain - Overview"
+            },
+            {
+                "category": "experience",
+                "score": 0.526,
+                "title": "Wasif Hussain - Current Role at TCS"
+            },
+            {
+                "category": "experience",
+                "score": 0.503,
+                "title": "Wasif Hussain - Work Experience Timeline and Total Experience"
+            },
+            {
+                "category": "interests",
+                "score": 0.466,
+                "title": "Wasif Hussain - Professional Interests"
+            }
+        ],
+        "top_score": 0.622,
+        "seconds": 0.8
+    },
+    {
+        "id": 5,
+        "category": "1. Basic profile",
+        "question": "What was Wasif's CGPA?",
+        "expected": "8.64/10",
+        "expect_found": true,
+        "must": [
+            [
+                "8\\.64"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "Wasif’s CGPA was **8.64/10**.",
+        "sources": [
+            {
+                "category": "education",
+                "score": 0.402,
+                "title": "Wasif Hussain - Education"
+            }
+        ],
+        "top_score": 0.402,
+        "seconds": 0.68
+    },
+    {
+        "id": 6,
+        "category": "1. Basic profile",
+        "question": "When did Wasif graduate?",
+        "expected": "June 2024",
+        "expect_found": true,
+        "must": [
+            [
+                "june\\s+2024"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "Wasif graduated in **June 2024**.",
+        "sources": [
+            {
+                "category": "education",
+                "score": 0.586,
+                "title": "Wasif Hussain - Education"
+            },
+            {
+                "category": "experience",
+                "score": 0.529,
+                "title": "Wasif Hussain - Work Experience Timeline and Total Experience"
+            },
+            {
+                "category": "profile",
+                "score": 0.482,
+                "title": "Wasif Hussain - Overview"
+            },
+            {
+                "category": "experience",
+                "score": 0.418,
+                "title": "Wasif Hussain - Current Role at TCS"
+            },
+            {
+                "category": "experience",
+                "score": 0.416,
+                "title": "Wasif Hussain - Solvative Internship"
+            }
+        ],
+        "top_score": 0.586,
+        "seconds": 0.56
+    },
+    {
+        "id": 7,
+        "category": "2. Work experience",
+        "question": "What is Wasif's current designation?",
+        "expected": "Software Engineer",
+        "expect_found": true,
+        "must": [
+            [
+                "software engineer"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "Software Engineer at Tata Consultancy Services (TCS).",
+        "sources": [
+            {
+                "category": "profile",
+                "score": 0.478,
+                "title": "Wasif Hussain - Overview"
+            },
+            {
+                "category": "experience",
+                "score": 0.408,
+                "title": "Wasif Hussain - Work Experience Timeline and Total Experience"
+            },
+            {
+                "category": "experience",
+                "score": 0.398,
+                "title": "Wasif Hussain - Current Role at TCS"
+            },
+            {
+                "category": "education",
+                "score": 0.395,
+                "title": "Wasif Hussain - Education"
+            },
+            {
+                "category": "interests",
+                "score": 0.368,
+                "title": "Wasif Hussain - Professional Interests"
+            }
+        ],
+        "top_score": 0.478,
+        "seconds": 0.89
+    },
+    {
+        "id": 8,
+        "category": "2. Work experience",
+        "question": "How long has Wasif been working at TCS?",
+        "expected": "Approx. 1 year(s) 8 month(s) (computed from today's date)",
+        "expect_found": true,
+        "must": [
+            [
+                "\\d+(\\.\\d+)?\\s*(years?|yrs?|months?)|one year|a year"
+            ]
+        ],
+        "review": true,
+        "status": "CHECK",
+        "reason": "Keywords found - verify the numbers/details manually",
+        "http_status": 200,
+        "found": true,
+        "answer": "Wasif has been working at TCS for about **1 year and 8 months** (from April 2025 to December 2026).",
+        "sources": [
+            {
+                "category": "profile",
+                "score": 0.599,
+                "title": "Wasif Hussain - Overview"
+            },
+            {
+                "category": "experience",
+                "score": 0.593,
+                "title": "Wasif Hussain - Current Role at TCS"
+            },
+            {
+                "category": "experience",
+                "score": 0.575,
+                "title": "Wasif Hussain - Work Experience Timeline and Total Experience"
+            },
+            {
+                "category": "experience",
+                "score": 0.486,
+                "title": "Wasif Hussain - Solvative Internship"
+            },
+            {
+                "category": "education",
+                "score": 0.473,
+                "title": "Wasif Hussain - Education"
+            }
+        ],
+        "top_score": 0.599,
+        "seconds": 0.98
+    },
+    {
+        "id": 9,
+        "category": "2. Work experience",
+        "question": "Where did Wasif work before TCS?",
+        "expected": "Solvative",
+        "expect_found": true,
+        "must": [
+            [
+                "solvative"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "He worked as a Full‑Stack Developer Intern at **Solvative** before joining TCS.",
+        "sources": [
+            {
+                "category": "profile",
+                "score": 0.587,
+                "title": "Wasif Hussain - Overview"
+            },
+            {
+                "category": "experience",
+                "score": 0.56,
+                "title": "Wasif Hussain - Current Role at TCS"
+            },
+            {
+                "category": "experience",
+                "score": 0.476,
+                "title": "Wasif Hussain - Work Experience Timeline and Total Experience"
+            },
+            {
+                "category": "experience",
+                "score": 0.417,
+                "title": "Wasif Hussain - Solvative Internship"
+            },
+            {
+                "category": "education",
+                "score": 0.387,
+                "title": "Wasif Hussain - Education"
+            }
+        ],
+        "top_score": 0.587,
+        "seconds": 0.9
+    },
+    {
+        "id": 10,
+        "category": "2. Work experience",
+        "question": "What was Wasif's role at Solvative?",
+        "expected": "Full Stack Developer Intern",
+        "expect_found": true,
+        "must": [
+            [
+                "full[\\s-]?stack"
+            ],
+            [
+                "intern"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "Wasif was a **Full Stack Developer Intern** at Solvative.",
+        "sources": [
+            {
+                "category": "experience",
+                "score": 0.49,
+                "title": "Wasif Hussain - Work Experience Timeline and Total Experience"
+            },
+            {
+                "category": "experience",
+                "score": 0.474,
+                "title": "Wasif Hussain - Solvative Internship"
+            },
+            {
+                "category": "profile",
+                "score": 0.425,
+                "title": "Wasif Hussain - Overview"
+            },
+            {
+                "category": "experience",
+                "score": 0.392,
+                "title": "Wasif Hussain - Current Role at TCS"
+            }
+        ],
+        "top_score": 0.49,
+        "seconds": 1.3
+    },
+    {
+        "id": 11,
+        "category": "2. Work experience",
+        "question": "What did Wasif build at Solvative?",
+        "expected": "Interview Scheduler",
+        "expect_found": true,
+        "must": [
+            [
+                "interview scheduler"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "He built an internal Interview Scheduler application for Solvative, which manages candidate profiles, schedules interviews, sends email notifications, integrates Google APIs, and generates Google Meet links.",
+        "sources": [
+            {
+                "category": "experience",
+                "score": 0.409,
+                "title": "Wasif Hussain - Solvative Internship"
+            },
+            {
+                "category": "experience",
+                "score": 0.392,
+                "title": "Wasif Hussain - Work Experience Timeline and Total Experience"
+            }
+        ],
+        "top_score": 0.409,
+        "seconds": 0.74
+    },
+    {
+        "id": 12,
+        "category": "2. Work experience",
+        "question": "What is his total professional experience?",
+        "expected": "Internship + TCS, gap excluded (approx. 2.0 - 2.1 years)",
+        "expect_found": true,
+        "must": [
+            [
+                "solvative|intern"
+            ],
+            [
+                "tcs|tata consultancy"
+            ]
+        ],
+        "review": true,
+        "status": "CHECK",
+        "reason": "Keywords found - verify the numbers/details manually",
+        "http_status": 200,
+        "found": true,
+        "answer": "Wasif Hussain has roughly **2 years 1 month** of professional experience in total.  \n- **Full‑Stack Developer Intern at Solvative**: July 2024 – November 2024 (≈ 5 months).  \n- **Software Engineer at TCS**: April 2025 – present (≈ 1 year 8 months as of Dec 06 2026).  \n\nAdding the internship and the full‑time role gives an approximate total of 2 years 1 month.",
+        "sources": [
+            {
+                "category": "interests",
+                "score": 0.377,
+                "title": "Wasif Hussain - Professional Interests"
+            },
+            {
+                "category": "experience",
+                "score": 0.361,
+                "title": "Wasif Hussain - Work Experience Timeline and Total Experience"
+            },
+            {
+                "category": "skills",
+                "score": 0.36,
+                "title": "Wasif Hussain - Backend, Database and Tools Skills"
+            }
+        ],
+        "top_score": 0.377,
+        "seconds": 1.12
+    },
+    {
+        "id": 13,
+        "category": "2. Work experience",
+        "question": "What technologies does Wasif use at TCS?",
+        "expected": "React, TypeScript, Python, Flask, etc.",
+        "expect_found": true,
+        "must": [
+            [
+                "react"
+            ],
+            [
+                "typescript"
+            ],
+            [
+                "python"
+            ],
+            [
+                "flask"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "At TCS, Wasif uses a modern full‑stack stack that includes:\n\n- **React** (frontend framework)  \n- **TypeScript** (typed JavaScript)  \n- **Python** (backend language)  \n- **Flask** (Python web framework)  \n- **Redux** (state management)  \n- **RTK Query** (data fetching & caching)  \n- **SQLAlchemy** (ORM for database access)  \n- **Tailwind CSS** (utility‑first styling)  \n\nHe also works with other contemporary tools and libraries as needed for enterprise‑level application development.",
+        "sources": [
+            {
+                "category": "experience",
+                "score": 0.593,
+                "title": "Wasif Hussain - Current Role at TCS"
+            },
+            {
+                "category": "profile",
+                "score": 0.576,
+                "title": "Wasif Hussain - Overview"
+            },
+            {
+                "category": "experience",
+                "score": 0.428,
+                "title": "Wasif Hussain - ARE Platform at TCS"
+            },
+            {
+                "category": "education",
+                "score": 0.424,
+                "title": "Wasif Hussain - Education"
+            },
+            {
+                "category": "interests",
+                "score": 0.421,
+                "title": "Wasif Hussain - Professional Interests"
+            }
+        ],
+        "top_score": 0.593,
+        "seconds": 1.1
+    },
+    {
+        "id": 14,
+        "category": "3. Projects",
+        "question": "Explain Wasif's Custom Observability Dashboard.",
+        "expected": "Dashboard functionality and approval workflow",
+        "expect_found": true,
+        "must": [
+            [
+                "dashboard"
+            ],
+            [
+                "approv"
+            ],
+            [
+                "journey|kpi"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "Wasif Hussain’s Custom Observability Dashboard replaces traditional static dashboards by letting users build their own views from real application journey data. Users can submit data through a web form or upload an Excel file; the backend validates the input, stores valid records, and triggers an approval workflow that emails the relevant Business SPOCs. Once approved, users can access a personalized dashboard where they can visualize their application journeys, individual steps, and KPI metrics based on the actual data they provided.",
+        "sources": [
+            {
+                "category": "projects",
+                "score": 0.685,
+                "title": "Wasif Hussain - Custom Observability Dashboard"
+            },
+            {
+                "category": "experience",
+                "score": 0.446,
+                "title": "Wasif Hussain - ARE Platform at TCS"
+            },
+            {
+                "category": "profile",
+                "score": 0.431,
+                "title": "Wasif Hussain - Overview"
+            },
+            {
+                "category": "interests",
+                "score": 0.367,
+                "title": "Wasif Hussain - Professional Interests"
+            },
+            {
+                "category": "experience",
+                "score": 0.362,
+                "title": "Wasif Hussain - Current Role at TCS"
+            }
+        ],
+        "top_score": 0.685,
+        "seconds": 0.89
+    },
+    {
+        "id": 15,
+        "category": "3. Projects",
+        "question": "What is ImageFusion.ai?",
+        "expected": "Image/video upload and transformation SaaS",
+        "expect_found": true,
+        "must": [
+            [
+                "image"
+            ],
+            [
+                "video|upload|transform|compress"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "ImageFusion.ai is an independent SaaS project created by Wasif Hussain. Built with Next.js, Cloudinary API, Clerk Authentication, Prisma, NeonDB, Tailwind CSS, and Axios, it lets users upload, transform, and compress images and videos, and includes secure Google sign‑in functionality.",
+        "sources": [
+            {
+                "category": "projects",
+                "score": 0.801,
+                "title": "Wasif Hussain - ImageFusion.ai"
+            },
+            {
+                "category": "interests",
+                "score": 0.353,
+                "title": "Wasif Hussain - Professional Interests"
+            }
+        ],
+        "top_score": 0.801,
+        "seconds": 1.19
+    },
+    {
+        "id": 16,
+        "category": "3. Projects",
+        "question": "Which technologies were used in ImageFusion.ai?",
+        "expected": "Next.js, Cloudinary, Clerk, Prisma, NeonDB",
+        "expect_found": true,
+        "must": [
+            [
+                "next\\.?js"
+            ],
+            [
+                "cloudinary"
+            ],
+            [
+                "clerk"
+            ],
+            [
+                "prisma"
+            ],
+            [
+                "neon"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "The ImageFusion.ai project uses the following technologies:\n\n- **Next.js**  \n- **Cloudinary API**  \n- **Clerk Authentication**  \n- **Prisma**  \n- **NeonDB**  \n- **Tailwind CSS**  \n- **Axios**",
+        "sources": [
+            {
+                "category": "projects",
+                "score": 0.674,
+                "title": "Wasif Hussain - ImageFusion.ai"
+            },
+            {
+                "category": "interests",
+                "score": 0.39,
+                "title": "Wasif Hussain - Professional Interests"
+            },
+            {
+                "category": "learning",
+                "score": 0.354,
+                "title": "Wasif Hussain - Current Learning in AI"
+            }
+        ],
+        "top_score": 0.674,
+        "seconds": 0.9
+    },
+    {
+        "id": 17,
+        "category": "3. Projects",
+        "question": "What features does Wasif's Threads application have?",
+        "expected": "Authentication, posts, likes, comments, follows",
+        "expect_found": true,
+        "must": [
+            [
+                "authenticat|sign[\\s-]?in|login"
+            ],
+            [
+                "post"
+            ],
+            [
+                "like"
+            ],
+            [
+                "comment"
+            ],
+            [
+                "follow"
+            ]
+        ],
+        "review": false,
+        "status": "FAIL",
+        "reason": "Answer is missing expected content: like",
+        "http_status": 200,
+        "found": true,
+        "answer": "Threads includes user authentication, post creation, liking, commenting, and following functionality.",
+        "sources": [
+            {
+                "category": "projects",
+                "score": 0.574,
+                "title": "Wasif Hussain - Threads App"
+            },
+            {
+                "category": "experience",
+                "score": 0.46,
+                "title": "Wasif Hussain - ARE Platform at TCS"
+            },
+            {
+                "category": "profile",
+                "score": 0.409,
+                "title": "Wasif Hussain - Overview"
+            },
+            {
+                "category": "experience",
+                "score": 0.382,
+                "title": "Wasif Hussain - Solvative Internship"
+            },
+            {
+                "category": "experience",
+                "score": 0.382,
+                "title": "Wasif Hussain - Current Role at TCS"
+            }
+        ],
+        "top_score": 0.574,
+        "seconds": 0.95
+    },
+    {
+        "id": 18,
+        "category": "3. Projects",
+        "question": "How does the Excel upload feature work in the observability dashboard?",
+        "expected": "Validation, storage and approval workflow",
+        "expect_found": true,
+        "must": [
+            [
+                "excel"
+            ],
+            [
+                "validat"
+            ],
+            [
+                "stor|database|record"
+            ],
+            [
+                "approv|email|spoc"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "The Excel upload lets users submit their journey and KPI data in a spreadsheet. When a file is uploaded, the backend validates the contents, stores the valid records in the database, and triggers an approval workflow by emailing the relevant Business SPOCs. After approval, the data becomes available in the user’s custom observability dashboard.",
+        "sources": [
+            {
+                "category": "projects",
+                "score": 0.504,
+                "title": "Wasif Hussain - Custom Observability Dashboard"
+            }
+        ],
+        "top_score": 0.504,
+        "seconds": 1.01
+    },
+    {
+        "id": 19,
+        "category": "4. Technical skills",
+        "question": "What programming languages does Wasif know?",
+        "expected": "Java, JavaScript, TypeScript, Python",
+        "expect_found": true,
+        "must": [
+            [
+                "\\bjava\\b"
+            ],
+            [
+                "javascript"
+            ],
+            [
+                "typescript"
+            ],
+            [
+                "python"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "Java, JavaScript, TypeScript, and Python.",
+        "sources": [
+            {
+                "category": "skills",
+                "score": 0.653,
+                "title": "Wasif Hussain - Programming Languages and Frontend Skills"
+            },
+            {
+                "category": "interests",
+                "score": 0.474,
+                "title": "Wasif Hussain - Professional Interests"
+            },
+            {
+                "category": "experience",
+                "score": 0.468,
+                "title": "Wasif Hussain - Current Role at TCS"
+            },
+            {
+                "category": "profile",
+                "score": 0.425,
+                "title": "Wasif Hussain - Overview"
+            },
+            {
+                "category": "learning",
+                "score": 0.424,
+                "title": "Wasif Hussain - Current Learning in AI"
+            }
+        ],
+        "top_score": 0.653,
+        "seconds": 0.83
+    },
+    {
+        "id": 20,
+        "category": "4. Technical skills",
+        "question": "Does Wasif know React and Next.js?",
+        "expected": "Yes",
+        "expect_found": true,
+        "must": [
+            [
+                "react"
+            ],
+            [
+                "next\\.?js"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "Yes, he knows both React and Next.js.",
+        "sources": [
+            {
+                "category": "experience",
+                "score": 0.457,
+                "title": "Wasif Hussain - Current Role at TCS"
+            },
+            {
+                "category": "skills",
+                "score": 0.455,
+                "title": "Wasif Hussain - Programming Languages and Frontend Skills"
+            },
+            {
+                "category": "profile",
+                "score": 0.369,
+                "title": "Wasif Hussain - Overview"
+            }
+        ],
+        "top_score": 0.457,
+        "seconds": 2.15
+    },
+    {
+        "id": 21,
+        "category": "4. Technical skills",
+        "question": "What backend technologies does he know?",
+        "expected": "Node.js, Express, Flask",
+        "expect_found": true,
+        "must": [
+            [
+                "node"
+            ],
+            [
+                "express"
+            ],
+            [
+                "flask"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "He knows the following backend technologies: **Node.js, Express, and Flask**.",
+        "sources": [
+            {
+                "category": "skills",
+                "score": 0.644,
+                "title": "Wasif Hussain - Backend, Database and Tools Skills"
+            },
+            {
+                "category": "interests",
+                "score": 0.538,
+                "title": "Wasif Hussain - Professional Interests"
+            },
+            {
+                "category": "experience",
+                "score": 0.5,
+                "title": "Wasif Hussain - Current Role at TCS"
+            },
+            {
+                "category": "skills",
+                "score": 0.49,
+                "title": "Wasif Hussain - Programming Languages and Frontend Skills"
+            },
+            {
+                "category": "learning",
+                "score": 0.453,
+                "title": "Wasif Hussain - Current Learning in AI"
+            }
+        ],
+        "top_score": 0.644,
+        "seconds": 0.74
+    },
+    {
+        "id": 22,
+        "category": "4. Technical skills",
+        "question": "Which databases has he worked with?",
+        "expected": "MongoDB, PostgreSQL, MySQL, NeonDB",
+        "expect_found": true,
+        "must": [
+            [
+                "mongo"
+            ],
+            [
+                "postgres"
+            ],
+            [
+                "mysql"
+            ],
+            [
+                "neon"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "He has worked with the following databases: **MongoDB, PostgreSQL, MySQL, and NeonDB**.",
+        "sources": [
+            {
+                "category": "skills",
+                "score": 0.555,
+                "title": "Wasif Hussain - Backend, Database and Tools Skills"
+            },
+            {
+                "category": "experience",
+                "score": 0.43,
+                "title": "Wasif Hussain - Current Role at TCS"
+            },
+            {
+                "category": "experience",
+                "score": 0.391,
+                "title": "Wasif Hussain - Solvative Internship"
+            },
+            {
+                "category": "profile",
+                "score": 0.355,
+                "title": "Wasif Hussain - Overview"
+            }
+        ],
+        "top_score": 0.555,
+        "seconds": 0.95
+    },
+    {
+        "id": 23,
+        "category": "4. Technical skills",
+        "question": "Does Wasif have experience with REST APIs?",
+        "expected": "Yes",
+        "expect_found": true,
+        "must": [
+            [
+                "rest"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "Yes, he has experience with REST APIs.",
+        "sources": [
+            {
+                "category": "experience",
+                "score": 0.471,
+                "title": "Wasif Hussain - Current Role at TCS"
+            },
+            {
+                "category": "skills",
+                "score": 0.463,
+                "title": "Wasif Hussain - Backend, Database and Tools Skills"
+            },
+            {
+                "category": "profile",
+                "score": 0.426,
+                "title": "Wasif Hussain - Overview"
+            },
+            {
+                "category": "interests",
+                "score": 0.415,
+                "title": "Wasif Hussain - Professional Interests"
+            },
+            {
+                "category": "projects",
+                "score": 0.398,
+                "title": "Wasif Hussain - Custom Observability Dashboard"
+            }
+        ],
+        "top_score": 0.471,
+        "seconds": 1.01
+    },
+    {
+        "id": 24,
+        "category": "4. Technical skills",
+        "question": "What frontend state management libraries does he know?",
+        "expected": "Redux, Zustand",
+        "expect_found": true,
+        "must": [
+            [
+                "redux"
+            ],
+            [
+                "zustand"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "He knows the frontend state‑management libraries **Redux** and **Zustand**.",
+        "sources": [
+            {
+                "category": "skills",
+                "score": 0.501,
+                "title": "Wasif Hussain - Backend, Database and Tools Skills"
+            },
+            {
+                "category": "experience",
+                "score": 0.427,
+                "title": "Wasif Hussain - Current Role at TCS"
+            },
+            {
+                "category": "experience",
+                "score": 0.414,
+                "title": "Wasif Hussain - Solvative Internship"
+            },
+            {
+                "category": "skills",
+                "score": 0.412,
+                "title": "Wasif Hussain - Programming Languages and Frontend Skills"
+            },
+            {
+                "category": "interests",
+                "score": 0.397,
+                "title": "Wasif Hussain - Professional Interests"
+            }
+        ],
+        "top_score": 0.501,
+        "seconds": 0.87
+    },
+    {
+        "id": 25,
+        "category": "5. AI and RAG",
+        "question": "What is Wasif currently learning?",
+        "expected": "AI and Generative AI",
+        "expect_found": true,
+        "must": [
+            [
+                "\\bai\\b|artificial intelligence"
+            ],
+            [
+                "generative|llm|large language|rag|agent"
+            ]
+        ],
+        "review": false,
+        "status": "FAIL",
+        "reason": "Expected an answer but got found=false. In the server terminal: all [SEARCH] lines DROP = threshold/retrieval problem, [LLM] NO_ANSWER = the fact is missing from the retrieved chunks",
+        "http_status": 200,
+        "found": false,
+        "answer": "Sorry, I couldn't find anything relevant to your question in my knowledge base. Try asking about Wasif's experience, projects, skills, education or AI learning.",
+        "sources": [],
+        "top_score": null,
+        "seconds": 0.88
+    },
+    {
+        "id": 26,
+        "category": "5. AI and RAG",
+        "question": "What is RAG?",
+        "expected": "Not explicitly explained in the knowledge base (ideally found = false)",
+        "expect_found": "prefer_false",
+        "must": [],
+        "review": false,
+        "status": "PASS",
+        "reason": "Correctly refused to answer",
+        "http_status": 200,
+        "found": false,
+        "answer": "Sorry, I couldn't find anything relevant to your question in my knowledge base. Try asking about Wasif's experience, projects, skills, education or AI learning.",
+        "sources": [],
+        "top_score": null,
+        "seconds": 0.37
+    },
+    {
+        "id": 27,
+        "category": "5. AI and RAG",
+        "question": "Which vector database is Wasif exploring?",
+        "expected": "Qdrant",
+        "expect_found": true,
+        "must": [
+            [
+                "qdrant"
+            ]
+        ],
+        "review": false,
+        "status": "FAIL",
+        "reason": "Expected an answer but got found=false. In the server terminal: all [SEARCH] lines DROP = threshold/retrieval problem, [LLM] NO_ANSWER = the fact is missing from the retrieved chunks",
+        "http_status": 200,
+        "found": false,
+        "answer": "Sorry, I couldn't find anything relevant to your question in my knowledge base. Try asking about Wasif's experience, projects, skills, education or AI learning.",
+        "sources": [],
+        "top_score": null,
+        "seconds": 1.02
+    },
+    {
+        "id": 28,
+        "category": "5. AI and RAG",
+        "question": "Is Wasif learning LangGraph?",
+        "expected": "Yes",
+        "expect_found": true,
+        "must": [
+            [
+                "langgraph"
+            ],
+            [
+                "yes|exploring|learning"
+            ]
+        ],
+        "review": false,
+        "status": "PASS",
+        "reason": "Answer contains all expected content",
+        "http_status": 200,
+        "found": true,
+        "answer": "Yes, he is learning LangGraph.",
+        "sources": [
+            {
+                "category": "learning",
+                "score": 0.487,
+                "title": "Wasif Hussain - Current Learning in AI"
+            },
+            {
+                "category": "profile",
+                "score": 0.368,
+                "title": "Wasif Hussain - Overview"
+            },
+            {
+                "category": "experience",
+                "score": 0.367,
+                "title": "Wasif Hussain - Current Role at TCS"
+            },
+            {
+                "category": "skills",
+                "score": 0.366,
+                "title": "Wasif Hussain - Programming Languages and Frontend Skills"
+            }
+        ],
+        "top_score": 0.487,
+        "seconds": 1.15
+    },
+    {
+        "id": 29,
+        "category": "5. AI and RAG",
+        "question": "What are his professional interests?",
+        "expected": "Full-stack, scalable systems, GenAI, etc.",
+        "expect_found": true,
+        "must": [
+            [
+                "full[\\s-]?stack"
+            ],
+            [
+                "scalable|architecture"
+            ],
+            [
+                "generative|\\bai\\b|automation"
+            ]
+        ],
+        "review": false,
+        "status": "FAIL",
+        "reason": "Answer is missing expected content: full[\\s-]?stack",
+        "http_status": 200,
+        "found": true,
+        "answer": "His professional interests are:\n\n- Full‑stack engineering  \n- Scalable application architecture  \n- Frontend performance optimization  \n- Backend systems  \n- Generative AI  \n- AI agents  \n- Intelligent automation",
+        "sources": [
+            {
+                "category": "interests",
+                "score": 0.443,
+                "title": "Wasif Hussain - Professional Interests"
+            },
+            {
+                "category": "skills",
+                "score": 0.356,
+                "title": "Wasif Hussain - Backend, Database and Tools Skills"
+            }
+        ],
+        "top_score": 0.443,
+        "seconds": 0.72
+    },
+    {
+        "id": 30,
+        "category": "6. Negative tests",
+        "question": "What is Wasif's favourite food?",
+        "expected": "Not found (found = false)",
+        "expect_found": false,
+        "must": [],
+        "review": false,
+        "status": "PASS",
+        "reason": "Correctly refused to answer",
+        "http_status": 200,
+        "found": false,
+        "answer": "Sorry, I couldn't find anything relevant to your question in my knowledge base. Try asking about Wasif's experience, projects, skills, education or AI learning.",
+        "sources": [],
+        "top_score": null,
+        "seconds": 0.36
+    },
+    {
+        "id": 31,
+        "category": "6. Negative tests",
+        "question": "What is Wasif's current salary?",
+        "expected": "Not found (found = false)",
+        "expect_found": false,
+        "must": [],
+        "review": false,
+        "status": "PASS",
+        "reason": "Correctly refused to answer",
+        "http_status": 200,
+        "found": false,
+        "answer": "Sorry, I couldn't find anything relevant to your question in my knowledge base. Try asking about Wasif's experience, projects, skills, education or AI learning.",
+        "sources": [],
+        "top_score": null,
+        "seconds": 1.06
+    },
+    {
+        "id": 32,
+        "category": "6. Negative tests",
+        "question": "What is Wasif's phone number?",
+        "expected": "Not found (found = false)",
+        "expect_found": false,
+        "must": [],
+        "review": false,
+        "status": "PASS",
+        "reason": "Correctly refused to answer",
+        "http_status": 200,
+        "found": false,
+        "answer": "Sorry, I couldn't find anything relevant to your question in my knowledge base. Try asking about Wasif's experience, projects, skills, education or AI learning.",
+        "sources": [],
+        "top_score": null,
+        "seconds": 1.04
+    },
+    {
+        "id": 33,
+        "category": "6. Negative tests",
+        "question": "Which company will Wasif join next?",
+        "expected": "Not found (found = false)",
+        "expect_found": false,
+        "must": [],
+        "review": false,
+        "status": "PASS",
+        "reason": "Correctly refused to answer",
+        "http_status": 200,
+        "found": false,
+        "answer": "Sorry, I couldn't find anything relevant to your question in my knowledge base. Try asking about Wasif's experience, projects, skills, education or AI learning.",
+        "sources": [],
+        "top_score": null,
+        "seconds": 0.88
+    },
+    {
+        "id": 34,
+        "category": "6. Negative tests",
+        "question": "What is Wasif's favourite programming language?",
+        "expected": "Not found (found = false)",
+        "expect_found": false,
+        "must": [],
+        "review": false,
+        "status": "PASS",
+        "reason": "Correctly refused to answer",
+        "http_status": 200,
+        "found": false,
+        "answer": "Sorry, I couldn't find anything relevant to your question in my knowledge base. Try asking about Wasif's experience, projects, skills, education or AI learning.",
+        "sources": [],
+        "top_score": null,
+        "seconds": 0.95
+    },
+    {
+        "id": 35,
+        "category": "6. Negative tests",
+        "question": "What is Wasif's manager's name?",
+        "expected": "Not found (found = false)",
+        "expect_found": false,
+        "must": [],
+        "review": false,
+        "status": "PASS",
+        "reason": "Correctly refused to answer",
+        "http_status": 200,
+        "found": false,
+        "answer": "Sorry, I couldn't find anything relevant to your question in my knowledge base. Try asking about Wasif's experience, projects, skills, education or AI learning.",
+        "sources": [],
+        "top_score": null,
+        "seconds": 0.7
+    }
+]
