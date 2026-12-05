@@ -20,7 +20,9 @@ from qdrant_client.models import (
     PointStruct,
     PayloadSchemaType,
 )
-from sentence_transformers import SentenceTransformer
+
+# from sentence_transformers import SentenceTransformer
+from fastembed import TextEmbedding
 from groq import Groq
 
 # Load variables from .env
@@ -46,7 +48,8 @@ COLLECTION_NAME = "wasifhussainknowledge"
 EMBEDDING_SIZE = 384
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 KNOWLEDGE_FILE = os.path.join(BASE_DIR, "knowledge_base.json")
-EMBED_FORMAT = "title+text-v1"  # change this to force a re-upload when the embedding recipe changes
+# EMBED_FORMAT = "title+text-v1"  # change this to force a re-upload when the embedding recipe changes
+EMBED_FORMAT = "title+text-fastembed-v1"
 
 PORT = int(os.getenv("PORT", 8004))
 
@@ -72,7 +75,7 @@ print("Connected to Qdrant Cloud!")
 
 print("Loading embedding model...")
 
-model = SentenceTransformer("all-MiniLM-L6-v2")  # 384
+model = TextEmbedding(model_name="sentence-transformers/all-MiniLM-L6-v2")
 
 print("Embedding model ready!")
 
@@ -112,34 +115,64 @@ def create_collection():
     print(f"Created collection: {COLLECTION_NAME}")
 
 
+# def upload_knowledge():
+
+#     # Load our knowledge
+#     with open(KNOWLEDGE_FILE, "r", encoding="utf-8") as f:
+#         documents = json.load(f)
+
+#     # Create embeddings (title + text, so the title also helps the search find the chunk)
+#     texts = [f"{document['title']}. {document['text']}" for document in documents]
+#     embeddings = model.encode(texts)
+
+#     print(f"Generated {len(embeddings)} embeddings")
+
+#     # Create points
+#     points = []
+#     kb_hash = get_knowledge_hash()
+
+#     for i in range(len(documents)):
+
+#         point = PointStruct(
+#             id=i + 1,
+#             vector=embeddings[i].tolist(),
+#             payload={**documents[i], "kb_hash": kb_hash},
+#         )
+
+#         points.append(point)
+
+#     # Upload to Qdrant
+#     client.upsert(collection_name=COLLECTION_NAME, points=points)  # upload+insert
+
+#     print(f"Uploaded {len(points)} documents to Qdrant!")
+
+
 def upload_knowledge():
 
-    # Load our knowledge
     with open(KNOWLEDGE_FILE, "r", encoding="utf-8") as f:
         documents = json.load(f)
 
-    # Create embeddings (title + text, so the title also helps the search find the chunk)
+    # Generate embeddings using FastEmbed
     texts = [f"{document['title']}. {document['text']}" for document in documents]
-    embeddings = model.encode(texts)
+
+    embeddings = list(model.embed(texts))
 
     print(f"Generated {len(embeddings)} embeddings")
 
-    # Create points
     points = []
     kb_hash = get_knowledge_hash()
 
-    for i in range(len(documents)):
+    for i, document in enumerate(documents):
 
         point = PointStruct(
             id=i + 1,
             vector=embeddings[i].tolist(),
-            payload={**documents[i], "kb_hash": kb_hash},
+            payload={**document, "kb_hash": kb_hash},
         )
 
         points.append(point)
 
-    # Upload to Qdrant
-    client.upsert(collection_name=COLLECTION_NAME, points=points)  # upload+insert
+    client.upsert(collection_name=COLLECTION_NAME, points=points)
 
     print(f"Uploaded {len(points)} documents to Qdrant!")
 
@@ -182,13 +215,44 @@ def setup_collection():
 # ============================================================
 
 
+# def search(query, top_k=TOP_K):
+
+#     # Convert the question into an embedding
+#     query_vector = model.encode(query).tolist()
+
+#     # Search Qdrant for similar vectors
+#     # No score_threshold here: we filter in Python so we can print the dropped matches too
+#     candidates = client.query_points(
+#         collection_name=COLLECTION_NAME,
+#         query=query_vector,
+#         limit=top_k,
+#         with_payload=True,
+#     ).points
+
+#     print(
+#         f"[SEARCH] Qdrant returned {len(candidates)} candidates (threshold = {SCORE_THRESHOLD}):"
+#     )
+
+#     for candidate in candidates:
+
+#         status = "KEEP" if candidate.score >= SCORE_THRESHOLD else "DROP"
+
+#         print(
+#             f"[SEARCH]   {status} | score={candidate.score:.3f} | "
+#             f"{candidate.payload.get('category')} | {candidate.payload.get('title')}"
+#         )
+
+#     # Keep only the results that are relevant enough
+#     results = [c for c in candidates if c.score >= SCORE_THRESHOLD]
+
+#     return results
+
+
 def search(query, top_k=TOP_K):
 
-    # Convert the question into an embedding
-    query_vector = model.encode(query).tolist()
+    # Generate query embedding using FastEmbed
+    query_vector = next(model.embed([query])).tolist()
 
-    # Search Qdrant for similar vectors
-    # No score_threshold here: we filter in Python so we can print the dropped matches too
     candidates = client.query_points(
         collection_name=COLLECTION_NAME,
         query=query_vector,
@@ -197,7 +261,8 @@ def search(query, top_k=TOP_K):
     ).points
 
     print(
-        f"[SEARCH] Qdrant returned {len(candidates)} candidates (threshold = {SCORE_THRESHOLD}):"
+        f"[SEARCH] Qdrant returned {len(candidates)} candidates "
+        f"(threshold = {SCORE_THRESHOLD}):"
     )
 
     for candidate in candidates:
@@ -206,11 +271,13 @@ def search(query, top_k=TOP_K):
 
         print(
             f"[SEARCH]   {status} | score={candidate.score:.3f} | "
-            f"{candidate.payload.get('category')} | {candidate.payload.get('title')}"
+            f"{candidate.payload.get('category')} | "
+            f"{candidate.payload.get('title')}"
         )
 
-    # Keep only the results that are relevant enough
-    results = [c for c in candidates if c.score >= SCORE_THRESHOLD]
+    results = [
+        candidate for candidate in candidates if candidate.score >= SCORE_THRESHOLD
+    ]
 
     return results
 

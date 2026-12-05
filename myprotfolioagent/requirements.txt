@@ -3,6 +3,6 @@ python-dotenv
 flask-cors
 Flask-Limiter
 qdrant-client
-sentence-transformers
+fastembed
 groq
 gunicorn
