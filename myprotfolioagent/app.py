@@ -44,10 +44,11 @@ print(f"GROQ_MODEL: {GROQ_MODEL}")
 
 COLLECTION_NAME = "wasifhussainknowledge"
 EMBEDDING_SIZE = 384
-KNOWLEDGE_FILE = "knowledge_base.json"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+KNOWLEDGE_FILE = os.path.join(BASE_DIR, "knowledge_base.json")
 EMBED_FORMAT = "title+text-v1"  # change this to force a re-upload when the embedding recipe changes
 
-PORT = 8004
+PORT = int(os.getenv("PORT", 8004))
 
 RATE_LIMIT = "20 per minute"  # per IP, applied to /ask only
 

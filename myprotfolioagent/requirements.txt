@@ -1,0 +1,8 @@
+Flask
+python-dotenv
+flask-cors
+Flask-Limiter
+qdrant-client
+sentence-transformers
+groq
+gunicorn
