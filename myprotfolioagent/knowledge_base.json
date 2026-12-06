@@ -2,111 +2,439 @@
     {
         "title": "Wasif Hussain - Overview",
         "category": "profile",
-        "text": "Wasif Hussain is a Software Engineer at Tata Consultancy Services (TCS), where he has been working since April 2025. His professional experience primarily focuses on full-stack web development, frontend engineering, backend development, API integration, database management, and application performance optimization."
+        "questions": [
+            "Who is Wasif?",
+            "Tell me about Wasif",
+            "What does he do?",
+            "Introduce Wasif",
+            "What is his profession?",
+            "What is his job?"
+        ],
+        "text": "Wasif Hussain is a Software Engineer and Full Stack Developer at Tata Consultancy Services (TCS), working there since April 2025. He works on full-stack web development, frontend engineering, backend development, API integration, database management and application performance optimization. He is also learning Generative AI and AI agents."
     },
     {
         "title": "Wasif Hussain - Education",
         "category": "education",
+        "questions": [
+            "Where did he study?",
+            "What is his degree?",
+            "Which college or university?",
+            "What is his CGPA?",
+            "When did he graduate?",
+            "Qualification"
+        ],
         "text": "Wasif Hussain holds a B.Tech degree in Computer Science and Engineering from Aliah University, Kolkata. He graduated in June 2024 with a CGPA of 8.64/10."
     },
     {
-        "title": "Wasif Hussain - Current Role at TCS",
+        "title": "Wasif Hussain - Current Job at TCS",
         "category": "experience",
-        "text": "At Tata Consultancy Services (TCS), Wasif Hussain works on enterprise-level application development using React, TypeScript, Python, Flask, Redux, RTK Query, SQLAlchemy, Tailwind CSS, and other modern technologies. He has been working at TCS as a Software Engineer since April 2025."
+        "questions": [
+            "Where does he work?",
+            "Which company is he working at?",
+            "What is his current role?",
+            "Does he work at TCS?",
+            "Current job",
+            "Since when is he at TCS?",
+            "What is his designation?"
+        ],
+        "text": "Wasif Hussain currently works as a Software Engineer at Tata Consultancy Services (TCS). He joined in April 2025 and the role is ongoing."
+    },
+    {
+        "title": "Wasif Hussain - Technologies Used at TCS",
+        "category": "experience",
+        "questions": [
+            "What tech stack does he use at work?",
+            "What does he work on at TCS?",
+            "Which technologies does he use professionally?",
+            "Enterprise application development"
+        ],
+        "text": "At TCS, Wasif Hussain works on enterprise-level application development using React, TypeScript, Python, Flask, Redux, RTK Query, SQLAlchemy and Tailwind CSS. He has built user-facing features, integrated tools, improved application architecture and optimized frontend performance."
     },
     {
         "title": "Wasif Hussain - ARE Platform at TCS",
         "category": "experience",
-        "text": "Wasif Hussain contributed to an internal Application Reliability Engineering (ARE) platform at TCS that integrates more than 90 tools and serves over 200 users daily across multiple accounts. He developed a KPI-based maturity assessment module with a chat-style interface that lets users answer structured questions and receive automated recommendations. He also refactored the ARE platform by separating tightly coupled tools into independent applications to improve scalability and maintainability. His frontend optimization work includes code splitting, lazy loading, and shimmer loading states, helping achieve an average Lighthouse performance score of 83."
+        "questions": [
+            "What is the ARE platform?",
+            "What did he build at TCS?",
+            "Application Reliability Engineering",
+            "KPI maturity assessment",
+            "Lighthouse score",
+            "How many users does the platform have?",
+            "What are his achievements?"
+        ],
+        "text": "At TCS, Wasif Hussain contributed to an internal Application Reliability Engineering (ARE) platform that integrates more than 90 tools and serves over 200 users daily across multiple accounts. He developed a KPI-based maturity assessment module with a chat-style interface where users answer structured questions and receive automated recommendations. He also refactored the platform by separating tightly coupled tools into independent applications to improve scalability and maintainability."
+    },
+    {
+        "title": "Wasif Hussain - Frontend Performance Optimization",
+        "category": "experience",
+        "questions": [
+            "Does he know performance optimization?",
+            "Code splitting",
+            "Lazy loading",
+            "Lighthouse",
+            "How did he improve performance?",
+            "Shimmer loading"
+        ],
+        "text": "Wasif Hussain has frontend performance optimization experience. On the ARE platform at TCS he used code splitting, lazy loading and shimmer loading states, achieving an average Lighthouse performance score of 83."
     },
     {
         "title": "Wasif Hussain - Custom Observability Dashboard",
         "category": "projects",
-        "text": "Wasif Hussain worked on a Custom Observability Dashboard designed to replace traditional dashboards that rely on predefined mock data, fixed application journeys, and static KPI values. Users can create dashboards based on their own application journey data, including journeys, individual steps, and associated KPI values. Data can be submitted through a web-based form or by uploading an Excel file. The backend validates the submitted data, stores valid records in a database, and starts an approval workflow by sending email notifications to the responsible Business SPOCs (Single Points of Contact). Once the data is approved, users get access to their customized observability dashboard, where they can visualize their application journeys, steps, and KPI metrics based on their actual data."
+        "questions": [
+            "What is the observability dashboard?",
+            "Tell me about his dashboard project",
+            "Business SPOC approval workflow",
+            "Excel upload",
+            "Application journey KPI dashboard",
+            "Enterprise dashboards"
+        ],
+        "text": "Wasif Hussain worked on a Custom Observability Dashboard that replaces traditional dashboards built on predefined mock data, fixed application journeys and static KPI values. Users create dashboards from their own application journey data (journeys, steps and KPI values), submitted through a web form or an Excel upload. The backend validates the data, stores valid records in a database, and starts an approval workflow by emailing the responsible Business SPOCs (Single Points of Contact). Once approved, users can visualize their journeys, steps and KPI metrics on a customized dashboard."
     },
     {
         "title": "Wasif Hussain - Solvative Internship",
         "category": "experience",
-        "text": "Before joining TCS, Wasif Hussain worked at Solvative as a Full Stack Developer Intern from July 2024 to November 2024. He contributed to an internal Interview Scheduler application used for managing candidate profiles and scheduling interviews. His responsibilities included developing backend functionality, managing interview schedules, implementing email notifications, integrating Google APIs, and generating Google Meet links. The application was built using Next.js, JavaScript, and MongoDB."
+        "questions": [
+            "Did he do an internship?",
+            "Where did he intern?",
+            "What is Solvative?",
+            "Interview Scheduler",
+            "Previous company",
+            "Google Meet integration",
+            "Before TCS what did he do?"
+        ],
+        "text": "Before TCS, Wasif Hussain worked at Solvative as a Full Stack Developer Intern from July 2024 to November 2024. He contributed to an internal Interview Scheduler application for managing candidate profiles and scheduling interviews. He developed backend functionality, managed interview schedules, implemented email notifications, integrated Google APIs and generated Google Meet links. The app was built with Next.js, JavaScript and MongoDB."
     },
     {
-        "title": "Wasif Hussain - Work Experience Timeline and Total Experience",
+        "title": "Wasif Hussain - Total Experience and Career Timeline",
         "category": "experience",
-        "text": "Wasif Hussain's total work experience and career timeline: first, a Full Stack Developer Intern at Solvative from July 2024 to November 2024; then, a Software Engineer at Tata Consultancy Services (TCS) from April 2025 until now (current, ongoing role). His total years of professional experience is the internship at Solvative plus his time at TCS."
+        "questions": [
+            "How many years of experience does he have?",
+            "Total experience",
+            "Is he a fresher?",
+            "Work history",
+            "Career timeline",
+            "How experienced is he?"
+        ],
+        "text": "Wasif Hussain's career timeline: Full Stack Developer Intern at Solvative from July 2024 to November 2024 (about 4 months), then Software Engineer at Tata Consultancy Services (TCS) from April 2025 until now (ongoing). His total professional experience is the Solvative internship plus his time at TCS since April 2025. He graduated in June 2024."
     },
     {
-        "title": "Wasif Hussain - ImageFusion.ai",
+        "title": "Wasif Hussain - Project: ImageFusion.ai",
         "category": "projects",
-        "text": "ImageFusion.ai is an independent SaaS project built by Wasif Hussain using Next.js, Cloudinary API, Clerk Authentication, Prisma, NeonDB, Tailwind CSS, and Axios. It provides image and video upload, transformation, and compression capabilities, along with secure Google sign-in functionality."
+        "questions": [
+            "What is ImageFusion?",
+            "Does he have a SaaS project?",
+            "Image transformation project",
+            "Cloudinary project",
+            "Clerk authentication project",
+            "Prisma NeonDB project"
+        ],
+        "text": "ImageFusion.ai is an independent SaaS project by Wasif Hussain, built with Next.js, Cloudinary API, Clerk Authentication, Prisma, NeonDB, Tailwind CSS and Axios. It offers image and video upload, transformation and compression, with secure Google sign-in."
     },
     {
-        "title": "Wasif Hussain - Threads App",
+        "title": "Wasif Hussain - Project: Threads App",
         "category": "projects",
-        "text": "Threads is an independent social media application built by Wasif Hussain using React, Node.js, Express, MongoDB, Chakra UI, Context API, JWT, and Cloudinary. It includes user authentication, post creation, liking, commenting, and following functionality."
+        "questions": [
+            "What is the Threads app?",
+            "Does he have a social media project?",
+            "MERN project",
+            "Which project uses MongoDB and Node?",
+            "Project with JWT"
+        ],
+        "text": "Threads is an independent social media application by Wasif Hussain, built with React, Node.js, Express, MongoDB, Chakra UI, Context API, JWT and Cloudinary. It includes user authentication, post creation, liking, commenting and following."
     },
     {
-        "title": "Wasif Hussain - Programming Languages and Frontend Skills",
+        "title": "Wasif Hussain - Project: This AI Portfolio Chatbot",
+        "category": "projects",
+        "questions": [
+            "What is this chatbot?",
+            "How is this chatbot built?",
+            "Has he built a RAG project?",
+            "Has he built an AI project?",
+            "Does he have AI projects?",
+            "Python AI project",
+            "Which tech does the chatbot use?"
+        ],
+        "text": "This portfolio assistant is itself an AI project built by Wasif Hussain: a Retrieval-Augmented Generation (RAG) chatbot written in Python with Flask. It uses FastEmbed (all-MiniLM-L6-v2) for embeddings, Qdrant Cloud as the vector database for semantic search, and an LLM served through Groq to generate answers from his knowledge base."
+    },
+    {
+        "title": "Wasif Hussain - Projects Summary",
+        "category": "projects",
+        "questions": [
+            "What projects has he built?",
+            "List his projects",
+            "Show me his work",
+            "Personal projects",
+            "Portfolio projects",
+            "What has he built?"
+        ],
+        "text": "Wasif Hussain's projects: (1) Custom Observability Dashboard and the ARE platform at TCS (enterprise); (2) Interview Scheduler at Solvative (Next.js, MongoDB); (3) ImageFusion.ai, an independent SaaS app for image and video transformation; (4) Threads, an independent social media app; (5) this RAG-based AI portfolio chatbot built with Python, Flask and Qdrant."
+    },
+    {
+        "title": "Wasif Hussain - Skill: Next.js",
         "category": "skills",
-        "text": "Wasif Hussain's programming languages are Java, JavaScript, TypeScript, and Python. His frontend expertise includes React, Next.js, Redux, Zustand, HTML, CSS, and Tailwind CSS."
+        "questions": [
+            "Does he know Next.js?",
+            "Does he know nextjs?",
+            "Has he used Next?",
+            "Next JS experience",
+            "Can he build with Next.js?"
+        ],
+        "text": "Yes, Wasif Hussain knows Next.js. He used it in the Interview Scheduler at Solvative (Next.js, JavaScript, MongoDB) and built ImageFusion.ai, an independent SaaS project, with Next.js, Clerk, Prisma and NeonDB."
     },
     {
-        "title": "Wasif Hussain - Backend, Database and Tools Skills",
+        "title": "Wasif Hussain - Skill: React",
         "category": "skills",
-        "text": "Wasif Hussain's backend technologies include Node.js, Express, and Flask. He has experience with the databases MongoDB, PostgreSQL, MySQL, and NeonDB. His other technical skills include REST API development, Cloudinary API integration, Google API integration, Git, GitHub, GitLab, Postman, and JIRA. He is also familiar with Agile development methodologies."
+        "questions": [
+            "Does he know React?",
+            "Does he know ReactJS?",
+            "React experience",
+            "Is he a React developer?",
+            "Can he build frontends?",
+            "Frontend skills"
+        ],
+        "text": "Yes, Wasif Hussain knows React (React.js) well. It is his primary frontend technology, used daily at TCS together with TypeScript, Redux, RTK Query and Tailwind CSS, and in his Threads project. He builds user interfaces, manages application state, integrates APIs and optimizes performance."
     },
     {
-        "title": "Wasif Hussain - Current Learning in AI",
-        "category": "learning",
-        "text": "Wasif Hussain is currently expanding his knowledge of Artificial Intelligence and Generative AI through an AI Agents course at TCS. His current learning areas include Large Language Models (LLMs), embeddings, vector databases, semantic search, retrieval-augmented generation (RAG), and agentic AI workflows. He is exploring technologies such as LangGraph and Qdrant to understand how to build AI-powered applications, intelligent agents, and systems that can retrieve information from external knowledge sources."
-    },
-    {
-        "title": "Wasif Hussain - Professional Interests",
-        "category": "interests",
-        "text": "Wasif Hussain's professional interests include full-stack engineering, scalable application architecture, frontend performance optimization, backend systems, Generative AI, AI agents, and intelligent automation."
-    },
-    {
-        "title": "Wasif Hussain - Complete Technical Skills",
+        "title": "Wasif Hussain - Skill: JavaScript and TypeScript",
         "category": "skills",
-        "text": "Wasif Hussain has technical skills across programming languages, frontend development, backend development, databases, APIs, developer tools, and AI technologies. Programming Languages: Java, JavaScript, TypeScript, and Python. Frontend Development: React.js, Next.js, Redux, Redux Toolkit, RTK Query, Zustand, HTML, CSS, Tailwind CSS, and Chakra UI. Backend Development: Node.js, Express.js, Flask, REST API development, and SQLAlchemy. Databases: MongoDB, PostgreSQL, MySQL, and NeonDB. APIs and Integrations: REST APIs, Cloudinary API, Google APIs, and API integration. Authentication: Clerk Authentication and JWT. Developer Tools: Git, GitHub, GitLab, Postman, and JIRA. AI and Generative AI: Large Language Models (LLMs), embeddings, vector databases, semantic search, Retrieval-Augmented Generation (RAG), LangGraph, and Qdrant. Other Areas: Agile development, application architecture, code splitting, lazy loading, and frontend performance optimization."
+        "questions": [
+            "Does he know JavaScript?",
+            "Does he know TypeScript?",
+            "JS TS experience",
+            "Programming languages"
+        ],
+        "text": "Yes, Wasif Hussain knows JavaScript and TypeScript. He uses TypeScript with React at TCS and JavaScript across his Next.js, Node.js and React projects."
     },
     {
-        "title": "Wasif Hussain - React and Frontend Development Skills",
+        "title": "Wasif Hussain - Skill: Python",
         "category": "skills",
-        "text": "Wasif Hussain knows React.js and has experience in React-based frontend development. React is one of his frontend technologies. He also knows Next.js, JavaScript, TypeScript, Redux, Redux Toolkit, RTK Query, Zustand, HTML, CSS, Tailwind CSS, and Chakra UI. His frontend skills include building user interfaces, managing application state, integrating APIs, and optimizing application performance."
+        "questions": [
+            "Does he know Python?",
+            "Python experience",
+            "Can he code in Python?",
+            "Does he use Python for backend?",
+            "Python developer?"
+        ],
+        "text": "Yes, Wasif Hussain knows Python. He uses Python with Flask and SQLAlchemy at TCS to build backend services and REST APIs, and uses Python for his AI work, including this RAG chatbot and his learning of LLMs, embeddings, vector databases and AI agents."
     },
     {
-        "title": "Wasif Hussain - Python Development Skills",
+        "title": "Wasif Hussain - Skill: Flask and SQLAlchemy",
         "category": "skills",
-        "text": "Wasif Hussain knows Python and has experience using Python for backend development and AI-powered application development. He uses Python with Flask to build backend services and REST APIs. His Python-related skills include Python programming, Flask, API development, backend integration, and working with SQLAlchemy. He is also learning Generative AI and AI agent development using Python, including Large Language Models (LLMs), embeddings, vector databases, semantic search, Retrieval-Augmented Generation (RAG), LangGraph, and Qdrant."
+        "questions": [
+            "Does he know Flask?",
+            "Flask experience",
+            "Python backend framework",
+            "Does he know SQLAlchemy?",
+            "ORM experience"
+        ],
+        "text": "Yes, Wasif Hussain knows Flask and SQLAlchemy. He uses Flask to build backend services and REST APIs at TCS, with SQLAlchemy as the ORM for database access."
     },
     {
-        "title": "Wasif Hussain - Professional Summary",
-        "category": "profile",
-        "text": "Wasif Hussain is a Software Engineer and Full Stack Developer currently working at Tata Consultancy Services (TCS). He has experience in frontend development, backend development, enterprise application development, API integration, database management, and performance optimization. His frontend technology stack includes React, Next.js, JavaScript, and TypeScript. His backend stack includes Python, Flask, Node.js, and Express. He has also built independent full-stack projects and is currently expanding his knowledge of Generative AI, RAG systems, and AI agents."
-    },
-    {
-        "title": "Wasif Hussain - Frontend or Backend Developer",
+        "title": "Wasif Hussain - Skill: Node.js and Express",
         "category": "skills",
-        "text": "Wasif Hussain is a Full Stack Developer with experience in both frontend and backend development. On the frontend, he works with React, Next.js, JavaScript, TypeScript, Redux, Zustand, HTML, CSS, and Tailwind CSS. On the backend, he works with Python, Flask, Node.js, Express, REST APIs, and databases such as MongoDB, PostgreSQL, and MySQL. He is comfortable working across the full stack of web applications."
+        "questions": [
+            "Does he know Node.js?",
+            "Does he know Express?",
+            "Node backend experience",
+            "Can he build backend with Node?",
+            "MERN stack"
+        ],
+        "text": "Yes, Wasif Hussain knows Node.js and Express.js. He built the backend of his Threads social media app with Node.js, Express and MongoDB."
+    },
+    {
+        "title": "Wasif Hussain - Skill: Java",
+        "category": "skills",
+        "questions": [
+            "Does he know Java?",
+            "Java experience",
+            "Which programming languages does he know?"
+        ],
+        "text": "Yes, Wasif Hussain knows Java. It is one of his programming languages, alongside JavaScript, TypeScript and Python."
+    },
+    {
+        "title": "Wasif Hussain - Skill: Databases",
+        "category": "skills",
+        "questions": [
+            "Does he know MongoDB?",
+            "Does he know SQL?",
+            "Does he know PostgreSQL?",
+            "Does he know MySQL?",
+            "Database experience",
+            "Which databases has he used?",
+            "NeonDB"
+        ],
+        "text": "Wasif Hussain has experience with MongoDB, PostgreSQL, MySQL and NeonDB (serverless Postgres), and uses Prisma and SQLAlchemy as ORMs. He used MongoDB in Threads and the Interview Scheduler, and NeonDB with Prisma in ImageFusion.ai."
+    },
+    {
+        "title": "Wasif Hussain - Skill: State Management",
+        "category": "skills",
+        "questions": [
+            "Does he know Redux?",
+            "Does he know Zustand?",
+            "RTK Query",
+            "State management experience",
+            "Context API"
+        ],
+        "text": "Wasif Hussain knows Redux, Redux Toolkit, RTK Query, Zustand and the React Context API for state management. He uses Redux and RTK Query at TCS."
+    },
+    {
+        "title": "Wasif Hussain - Skill: Styling and UI",
+        "category": "skills",
+        "questions": [
+            "Does he know Tailwind?",
+            "Does he know CSS?",
+            "Does he know HTML?",
+            "Chakra UI",
+            "UI skills",
+            "Responsive design"
+        ],
+        "text": "Wasif Hussain knows HTML, CSS, Tailwind CSS and Chakra UI, and builds responsive user interfaces."
+    },
+    {
+        "title": "Wasif Hussain - Skill: APIs and Integrations",
+        "category": "skills",
+        "questions": [
+            "Does he know REST APIs?",
+            "API integration experience",
+            "Google API",
+            "Cloudinary",
+            "Does he know Postman?"
+        ],
+        "text": "Wasif Hussain has experience building and integrating REST APIs, including Google APIs (calendar, Google Meet link generation) and the Cloudinary API. He tests APIs with Postman."
+    },
+    {
+        "title": "Wasif Hussain - Skill: Authentication",
+        "category": "skills",
+        "questions": [
+            "Does he know authentication?",
+            "JWT",
+            "Clerk",
+            "Google sign-in",
+            "Login implementation"
+        ],
+        "text": "Wasif Hussain can implement authentication. He used JWT in his Threads app and Clerk Authentication with Google sign-in in ImageFusion.ai."
+    },
+    {
+        "title": "Wasif Hussain - Skill: Developer Tools and Agile",
+        "category": "skills",
+        "questions": [
+            "Does he know Git?",
+            "GitHub",
+            "GitLab",
+            "JIRA",
+            "Agile",
+            "Tools he uses",
+            "Version control"
+        ],
+        "text": "Wasif Hussain uses Git, GitHub, GitLab, Postman and JIRA, and is familiar with Agile development methodologies."
+    },
+    {
+        "title": "Wasif Hussain - Full Stack: Frontend and Backend",
+        "category": "skills",
+        "questions": [
+            "Is he frontend or backend?",
+            "Is he a full stack developer?",
+            "Can he do both frontend and backend?",
+            "What type of developer is he?"
+        ],
+        "text": "Wasif Hussain is a Full Stack Developer comfortable with both frontend and backend. Frontend: React, Next.js, TypeScript, JavaScript, Redux, Zustand, Tailwind CSS. Backend: Python, Flask, Node.js, Express, REST APIs with MongoDB, PostgreSQL and MySQL."
+    },
+    {
+        "title": "Wasif Hussain - Complete Technical Skills List",
+        "category": "skills",
+        "questions": [
+            "What are his skills?",
+            "Tech stack",
+            "What technologies does he know?",
+            "Skill set",
+            "What can he do?"
+        ],
+        "text": "Wasif Hussain's skills. Languages: Java, JavaScript, TypeScript, Python. Frontend: React.js, Next.js, Redux, Redux Toolkit, RTK Query, Zustand, HTML, CSS, Tailwind CSS, Chakra UI. Backend: Node.js, Express.js, Flask, SQLAlchemy, REST APIs. Databases: MongoDB, PostgreSQL, MySQL, NeonDB. Auth: Clerk, JWT. Tools: Git, GitHub, GitLab, Postman, JIRA. AI: LLMs, embeddings, vector databases, semantic search, RAG, LangGraph, Qdrant. Other: Agile, application architecture, code splitting, lazy loading, frontend performance optimization."
     },
     {
         "title": "Wasif Hussain - Development Capabilities",
         "category": "skills",
-        "text": "Wasif Hussain can develop full-stack web applications, build responsive user interfaces, create backend services, integrate REST APIs, manage application state, implement authentication, connect databases, and optimize frontend performance. He has worked with React, Next.js, Python, Flask, Node.js, Express, MongoDB, PostgreSQL, and other modern web technologies. His project experience includes SaaS applications, social media applications, interview scheduling systems, and enterprise dashboards."
+        "questions": [
+            "What can he build?",
+            "Can he build a full-stack app?",
+            "Can he build a SaaS?",
+            "What kind of work can he do?"
+        ],
+        "text": "Wasif Hussain can build full-stack web applications, responsive UIs, backend services and REST APIs, implement authentication, connect databases, manage application state and optimize frontend performance. His project experience covers SaaS apps, social media apps, interview scheduling systems, enterprise dashboards and an AI RAG chatbot."
     },
     {
-        "title": "Wasif Hussain - Current Career and Responsibilities",
-        "category": "experience",
-        "text": "Wasif Hussain currently works as a Software Engineer at Tata Consultancy Services (TCS), having joined in April 2025. His work involves enterprise application development using React, TypeScript, Python, Flask, Redux, RTK Query, SQLAlchemy, and Tailwind CSS. He has contributed to enterprise platforms, developed user-facing features, integrated tools, improved application architecture, and optimized frontend performance."
-    },
-    {
-        "title": "Wasif Hussain - AI and Generative AI Capabilities",
+        "title": "Wasif Hussain - Learning Generative AI",
         "category": "learning",
-        "text": "Wasif Hussain is learning Generative AI and AI agent development through an AI Agents course at TCS. His learning areas include Large Language Models, embeddings, vector databases, semantic search, Retrieval-Augmented Generation (RAG), LangGraph, and Qdrant. He is exploring how to build AI-powered applications that retrieve information from knowledge bases and how to develop intelligent agents and automated workflows."
+        "questions": [
+            "Does he know AI?",
+            "Does he know Generative AI?",
+            "Does he know GenAI?",
+            "Does he know LLMs?",
+            "What is he learning?",
+            "AI experience",
+            "Is he learning AI?"
+        ],
+        "text": "Wasif Hussain is learning Artificial Intelligence and Generative AI through an AI Agents course at TCS. His learning areas are Large Language Models (LLMs), embeddings, vector databases, semantic search, Retrieval-Augmented Generation (RAG) and agentic AI workflows. He has applied this by building a RAG chatbot with Python, Qdrant and Groq."
     },
     {
-        "title": "Wasif Hussain - Personal Portfolio and Contact",
+        "title": "Wasif Hussain - AI Agents and Python Agents",
+        "category": "learning",
+        "questions": [
+            "Does he know AI agents?",
+            "Does he know Python agents?",
+            "Can he build agents?",
+            "Agentic AI experience",
+            "Does he know agent development in Python?",
+            "LangGraph agents"
+        ],
+        "text": "Wasif Hussain is learning AI agent development using Python through an AI Agents course at TCS. He is exploring LangGraph to build intelligent agents and agentic workflows that retrieve information from external knowledge sources. He is at the learning stage with agents, and has already built a Python RAG chatbot that retrieves from a knowledge base."
+    },
+    {
+        "title": "Wasif Hussain - RAG, Embeddings and Vector Databases",
+        "category": "learning",
+        "questions": [
+            "Does he know RAG?",
+            "Does he know embeddings?",
+            "Does he know vector databases?",
+            "Semantic search",
+            "Retrieval augmented generation",
+            "Qdrant experience"
+        ],
+        "text": "Wasif Hussain knows Retrieval-Augmented Generation (RAG), embeddings, semantic search and vector databases. He built this portfolio chatbot as a RAG system using FastEmbed embeddings, Qdrant Cloud for vector search and Groq for LLM answers."
+    },
+    {
+        "title": "Wasif Hussain - LangGraph and Qdrant",
+        "category": "learning",
+        "questions": [
+            "Does he know LangGraph?",
+            "Does he know Qdrant?",
+            "Which AI frameworks is he exploring?",
+            "AI tools he uses"
+        ],
+        "text": "Wasif Hussain is exploring LangGraph (for agent workflows) and uses Qdrant (vector database) to build AI-powered applications that retrieve information from external knowledge sources. Qdrant powers this very chatbot."
+    },
+    {
+        "title": "Wasif Hussain - Professional Interests",
+        "category": "interests",
+        "questions": [
+            "What are his interests?",
+            "What does he want to work on?",
+            "Career goals",
+            "What is he passionate about?"
+        ],
+        "text": "Wasif Hussain's professional interests include full-stack engineering, scalable application architecture, frontend performance optimization, backend systems, Generative AI, AI agents and intelligent automation."
+    },
+    {
+        "title": "Wasif Hussain - Portfolio, GitHub and Contact",
         "category": "profile",
-        "text": "Wasif Hussain has a personal developer portfolio showcasing his professional experience, technical skills, and software projects. His portfolio website is https://portfoliowasif.vercel.app. His GitHub profile is https://github.com/Wasif0787. Visitors can explore his projects and technical work through these links."
+        "questions": [
+            "Where can I see his work?",
+            "What is his GitHub?",
+            "Portfolio link",
+            "How can I contact him?",
+            "Website",
+            "Links"
+        ],
+        "text": "Wasif Hussain's portfolio website is https://portfoliowasif.vercel.app and his GitHub profile is https://github.com/Wasif0787. Visitors can explore his projects and technical work through these links."
     }
 ]

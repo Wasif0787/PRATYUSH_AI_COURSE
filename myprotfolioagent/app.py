@@ -3,6 +3,7 @@
 # ============================================================
 
 import os
+import re
 import json
 import hashlib
 import traceback
@@ -25,15 +26,12 @@ from qdrant_client.models import (
 from fastembed import TextEmbedding
 from groq import Groq
 
-# Load variables from .env
 load_dotenv(override=True)
-
 
 QDRANT_URL = os.getenv("QDRANT_URL")
 QDRANT_API_KEY = os.getenv("QDRANT_API_KEY")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 GROQ_MODEL = os.getenv("GROQ_MODEL_ID")
-
 
 print("Environment variables loaded:")
 print(f"QDRANT_URL: {QDRANT_URL}")
@@ -49,14 +47,16 @@ EMBEDDING_SIZE = 384
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 KNOWLEDGE_FILE = os.path.join(BASE_DIR, "knowledge_base.json")
 # EMBED_FORMAT = "title+text-v1"  # change this to force a re-upload when the embedding recipe changes
-EMBED_FORMAT = "title+text-fastembed-v1"
+# EMBED_FORMAT = "title+text-fastembed-v1"
+EMBED_FORMAT = "title+text+questions-fastembed-v2"  # bump to force a re-upload
 
 PORT = int(os.getenv("PORT", 8004))
+RATE_LIMIT = "20 per minute"
 
-RATE_LIMIT = "20 per minute"  # per IP, applied to /ask only
-
-TOP_K = 5
-SCORE_THRESHOLD = 0.35  # minimum cosine score to treat a result as relevant
+TOP_K = 6
+# Low on purpose: short casual questions score low against MiniLM.
+# The LLM decides final relevance (NO_ANSWER), not the score.
+SCORE_THRESHOLD = 0.20
 
 NO_ANSWER_TAG = "NO_ANSWER"
 NO_ANSWER_MESSAGE = (
@@ -64,19 +64,41 @@ NO_ANSWER_MESSAGE = (
     "Try asking about Wasif's experience, projects, skills, education or AI learning."
 )
 
+GREETING_MESSAGE = (
+    "Hi! 👋 I'm Wasif's portfolio assistant. Ask me about his experience, projects, "
+    "skills, education or what he's learning in AI."
+)
+THANKS_MESSAGE = "You're welcome! Feel free to ask anything else about Wasif."
+BYE_MESSAGE = "Goodbye! Thanks for stopping by."
+
+# Words people type casually -> the names used in the knowledge base
+QUERY_ALIASES = {
+    r"next\s?js": "Next.js",
+    r"react\s?js": "React.js",
+    r"node\s?js": "Node.js",
+    r"express\s?js": "Express.js",
+    r"ts": "TypeScript",
+    r"js": "JavaScript",
+    r"genai|gen\s?ai": "Generative AI",
+    r"llms?": "LLMs",
+    r"mongo": "MongoDB",
+    r"postgres": "PostgreSQL",
+    r"tailwind": "Tailwind CSS",
+    r"tcs": "Tata Consultancy Services TCS",
+    r"yoe": "years of experience",
+    r"exp": "experience",
+}
+
 
 # ============================================================
 # PART 3 — CONNECT TO QDRANT, EMBEDDING MODEL AND GROQ
 # ============================================================
 
 client = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY)
-
 print("Connected to Qdrant Cloud!")
 
 print("Loading embedding model...")
-
 model = TextEmbedding(model_name="sentence-transformers/all-MiniLM-L6-v2")
-
 print("Embedding model ready!")
 
 groq_client = Groq(api_key=GROQ_API_KEY)
@@ -88,30 +110,21 @@ groq_client = Groq(api_key=GROQ_API_KEY)
 
 
 def get_knowledge_hash():
-
-    # Fingerprint of the knowledge file + embedding recipe, saved with every point in Qdrant
     with open(KNOWLEDGE_FILE, "rb") as f:
         content = f.read()
-
     return hashlib.sha256(content + EMBED_FORMAT.encode("utf-8")).hexdigest()[:16]
 
 
 def create_collection():
-
     client.create_collection(
         collection_name=COLLECTION_NAME,
-        vectors_config=VectorParams(
-            size=EMBEDDING_SIZE,
-            distance=Distance.COSINE,
-        ),
+        vectors_config=VectorParams(size=EMBEDDING_SIZE, distance=Distance.COSINE),
     )
-
     client.create_payload_index(
         collection_name=COLLECTION_NAME,
         field_name="category",
         field_schema=PayloadSchemaType.KEYWORD,
     )
-
     print(f"Created collection: {COLLECTION_NAME}")
 
 
@@ -147,49 +160,42 @@ def create_collection():
 #     print(f"Uploaded {len(points)} documents to Qdrant!")
 
 
-def upload_knowledge():
+def build_embedding_text(document):
+    # Title + text + the questions people might ask -> much better matching
+    questions = " ".join(document.get("questions", []))
+    return f"{document['title']}. {document['text']} Related questions: {questions}"
 
+
+def upload_knowledge():
     with open(KNOWLEDGE_FILE, "r", encoding="utf-8") as f:
         documents = json.load(f)
 
-    # Generate embeddings using FastEmbed
-    texts = [f"{document['title']}. {document['text']}" for document in documents]
-
+    texts = [build_embedding_text(d) for d in documents]
     embeddings = list(model.embed(texts))
-
     print(f"Generated {len(embeddings)} embeddings")
 
-    points = []
     kb_hash = get_knowledge_hash()
-
-    for i, document in enumerate(documents):
-
-        point = PointStruct(
+    points = [
+        PointStruct(
             id=i + 1,
             vector=embeddings[i].tolist(),
             payload={**document, "kb_hash": kb_hash},
         )
-
-        points.append(point)
+        for i, document in enumerate(documents)
+    ]
 
     client.upsert(collection_name=COLLECTION_NAME, points=points)
-
     print(f"Uploaded {len(points)} documents to Qdrant!")
 
 
 def setup_collection():
-
-    # Case 1 - collection does not exist, create it and feed data
     if not client.collection_exists(COLLECTION_NAME):
         print(f"Collection '{COLLECTION_NAME}' not found. Creating...")
         create_collection()
         upload_knowledge()
         return
 
-    # Case 2 - collection exists, check if data is already there
     count = client.count(collection_name=COLLECTION_NAME, exact=True).count
-
-    # Hash saved with the uploaded data -> tells us if the knowledge file has changed
     stored_points, _ = client.scroll(
         collection_name=COLLECTION_NAME, limit=1, with_payload=True
     )
@@ -211,8 +217,46 @@ def setup_collection():
 
 
 # ============================================================
-# PART 5 — SEARCH QDRANT
+# PART 5 — QUERY HANDLING AND SEARCH
 # ============================================================
+
+
+def small_talk_reply(query):
+    # Greetings / thanks / bye never need search or the LLM
+    q = re.sub(r"[^a-z\s]", "", query.lower()).strip()
+
+    if re.fullmatch(
+        r"(hi+|hello+|hey+|heya|hola|yo|sup|namaste|good\s(morning|afternoon|evening)|"
+        r"hi there|hello there|hey there|howdy|whats up|how are you)",
+        q,
+    ):
+        return GREETING_MESSAGE
+
+    if re.fullmatch(
+        r"(thanks|thank you|thankyou|thx|ty|thanks a lot|great thanks|ok thanks)", q
+    ):
+        return THANKS_MESSAGE
+
+    if re.fullmatch(r"(bye|goodbye|see you|see ya|cya|good night)", q):
+        return BYE_MESSAGE
+
+    return None
+
+
+def normalize_query(query):
+    # "does he know nextjs" -> "does Wasif know Next.js"
+    q = query.strip()
+    q = re.sub(r"\bhis\b", "Wasif's", q, flags=re.IGNORECASE)
+    q = re.sub(r"\b(he|him)\b", "Wasif", q, flags=re.IGNORECASE)
+
+    for pattern, replacement in QUERY_ALIASES.items():
+        q = re.sub(rf"\b{pattern}\b", replacement, q, flags=re.IGNORECASE)
+
+    # Make sure the person is always named so the search has an anchor
+    if "wasif" not in q.lower():
+        q = f"Wasif Hussain: {q}"
+
+    return q
 
 
 # def search(query, top_k=TOP_K):
@@ -249,9 +293,7 @@ def setup_collection():
 
 
 def search(query, top_k=TOP_K):
-
-    # Generate query embedding using FastEmbed
-    query_vector = next(model.embed([query])).tolist()
+    query_vector = next(iter(model.embed([query]))).tolist()
 
     candidates = client.query_points(
         collection_name=COLLECTION_NAME,
@@ -261,25 +303,16 @@ def search(query, top_k=TOP_K):
     ).points
 
     print(
-        f"[SEARCH] Qdrant returned {len(candidates)} candidates "
-        f"(threshold = {SCORE_THRESHOLD}):"
+        f"[SEARCH] '{query}' -> {len(candidates)} candidates (threshold = {SCORE_THRESHOLD}):"
     )
-
-    for candidate in candidates:
-
-        status = "KEEP" if candidate.score >= SCORE_THRESHOLD else "DROP"
-
+    for c in candidates:
+        status = "KEEP" if c.score >= SCORE_THRESHOLD else "DROP"
         print(
-            f"[SEARCH]   {status} | score={candidate.score:.3f} | "
-            f"{candidate.payload.get('category')} | "
-            f"{candidate.payload.get('title')}"
+            f"[SEARCH]   {status} | score={c.score:.3f} | "
+            f"{c.payload.get('category')} | {c.payload.get('title')}"
         )
 
-    results = [
-        candidate for candidate in candidates if candidate.score >= SCORE_THRESHOLD
-    ]
-
-    return results
+    return [c for c in candidates if c.score >= SCORE_THRESHOLD]
 
 
 # ============================================================
@@ -288,29 +321,28 @@ def search(query, top_k=TOP_K):
 
 
 def get_system_prompt():
-
-    # Built on every call so the LLM always knows today's date
     today = date.today().strftime("%B %d, %Y")
 
     return f"""
-You are a helpful assistant that answers questions about Wasif Hussain.
-Today's date is {today}.
+You are the friendly portfolio assistant for Wasif Hussain. Today's date is {today}.
 
 Rules:
-1. Answer ONLY using the information provided in the Context.
-2. Do not use outside knowledge and do not make anything up.
-3. You may calculate durations (for example total years of experience) from the
-   dates in the Context and today's date. Count the internship and the full-time
-   role separately, add them up, ignore gaps between roles, and give an
-   approximate figure while briefly mentioning which roles it is based on.
-4. Keep the answer clear, natural and concise.
-5. If the Context does not contain the answer to the question,
-   reply with exactly: {NO_ANSWER_TAG}
+1. Answer ONLY using the information in the Context. Never invent facts.
+2. Questions may be casual, short or misspelled (for example "does he know nextjs",
+   "python agents?"). Interpret them sensibly. "He/his" always means Wasif.
+3. For "does he know X" questions: if X (or a clear equivalent) appears in the Context,
+   answer "Yes" and briefly say where he used it. If he is only learning it, say so honestly.
+4. You may combine information from several Context chunks to answer.
+5. You may calculate durations (e.g. total experience) from the dates in the Context
+   and today's date. Count the internship and the full-time role separately, add them,
+   and give an approximate figure mentioning which roles it is based on.
+6. Keep the answer clear, natural and concise (2-4 sentences unless a list is asked for).
+7. Only if the Context truly has nothing related to the question, reply with exactly: {NO_ANSWER_TAG}
+   Do not use {NO_ANSWER_TAG} when the Context is partly relevant; answer with what is known.
 """
 
 
 def ask_llm(question, context):
-
     user_prompt = f"""
 Context:
 {context}
@@ -328,7 +360,8 @@ Question:
         temperature=0,
     )
 
-    return response.choices[0].message.content.strip()
+    content = response.choices[0].message.content
+    return (content or "").strip()
 
 
 # ============================================================
@@ -337,50 +370,50 @@ Question:
 
 
 def rag_pipeline(question):
-
     print("\n" + "=" * 60)
     print(f"[QUERY] {question}")
 
-    results = search(question)
+    # Greetings etc. -> no search, no LLM
+    reply = small_talk_reply(question)
+    if reply:
+        print("[RESULT] small talk")
+        print("=" * 60 + "\n")
+        return {"found": True, "answer": reply, "sources": []}
 
-    # No relevant context found in Qdrant
+    search_query = normalize_query(question)
+    results = search(search_query)
+
     if not results:
-        print(
-            "[RESULT] FAILED -> all matches scored below the threshold (lower SCORE_THRESHOLD)"
-        )
+        print("[RESULT] FAILED -> all matches scored below the threshold")
         print("=" * 60 + "\n")
         return {"found": False, "answer": NO_ANSWER_MESSAGE, "sources": []}
 
-    # Extract text from the search results
-    context = "\n".join(result.payload["text"] for result in results)
+    context = "\n\n".join(
+        f"[{r.payload.get('title')}]\n{r.payload['text']}" for r in results
+    )
 
-    print(f"[CONTEXT] Sending {len(results)} chunks to the LLM:")
-    print(context)
+    print(f"[CONTEXT] Sending {len(results)} chunks to the LLM")
 
-    answer = ask_llm(question, context)
-
+    # Send the normalized question so the LLM also sees "Wasif" and proper tech names
+    answer = ask_llm(search_query, context)
     print(f"[LLM] Raw answer: {answer}")
 
-    # LLM says the context does not satisfy the question
-    if NO_ANSWER_TAG in answer:
-        print(
-            "[RESULT] FAILED -> LLM replied NO_ANSWER (context did not contain the answer)"
-        )
+    if not answer or NO_ANSWER_TAG in answer:
+        print("[RESULT] FAILED -> LLM returned NO_ANSWER or empty")
         print("=" * 60 + "\n")
         return {"found": False, "answer": NO_ANSWER_MESSAGE, "sources": []}
 
     sources = [
         {
-            "title": result.payload.get("title"),
-            "category": result.payload.get("category"),
-            "score": round(result.score, 3),
+            "title": r.payload.get("title"),
+            "category": r.payload.get("category"),
+            "score": round(r.score, 3),
         }
-        for result in results
+        for r in results
     ]
 
-    print("[RESULT] SUCCESS -> answered from context")
+    print("[RESULT] SUCCESS")
     print("=" * 60 + "\n")
-
     return {"found": True, "answer": answer, "sources": sources}
 
 
@@ -389,17 +422,12 @@ def rag_pipeline(question):
 # ============================================================
 
 app = Flask(__name__)
-
-# Allow requests from any origin (localhost, deployed portfolio, any other URL)
 CORS(app, origins="*")
-
-# Rate limiting protects the Groq quota (counts are kept in memory, per IP)
 limiter = Limiter(get_remote_address, app=app, storage_uri="memory://")
 
 
 @app.errorhandler(429)
 def too_many_requests(e):
-
     return (
         jsonify({"error": "Too many requests. Please wait a moment and try again."}),
         429,
@@ -408,20 +436,16 @@ def too_many_requests(e):
 
 @app.route("/health", methods=["GET"])
 def health():
-
     return jsonify({"status": "ok"})
 
 
 @app.route("/ask", methods=["POST"])
 @limiter.limit(RATE_LIMIT)
 def ask():
-
     data = request.get_json(silent=True) or {}
     query = (data.get("query") or "").strip()
 
-    # Validate the query
     if not query:
-        print("[ASK] Empty query received -> 400")
         return jsonify({"error": "Please provide a 'query' in the request body."}), 400
 
     try:
@@ -441,9 +465,7 @@ def ask():
 # PART 9 — RUN THE APP
 # ============================================================
 
-# Make sure collection and data are ready before serving requests
 setup_collection()
 
 if __name__ == "__main__":
-
     app.run(host="0.0.0.0", port=PORT, debug=False)
