@@ -77,9 +77,11 @@ def ask_math_llm(tracker, task):
 
 def run(query):
     tracker = TokenTracker("Multi agent")
-    open(NOTES_FILE, "w").write("")  # fresh notes file
+    with open(NOTES_FILE, "w", encoding="utf-8") as f:
+        f.write("")  # fresh notes file
     for step in range(1, MAX_ROUNDS + 1):
-        notes = open(NOTES_FILE).read()
+        with open(NOTES_FILE, encoding="utf-8") as f:
+            notes = f.read()
         d = ask_manager_llm(tracker, query, notes, force_final=(step == MAX_ROUNDS))
         action, task = d.get("action"), d.get("task", "")
         print(f"  [manager] round {step}: {action} | {task[:90]}")
@@ -87,7 +89,7 @@ def run(query):
             return d.get("answer", ""), tracker
         helper = ask_search_llm if action == "search" else ask_math_llm
         result = helper(tracker, task)
-        with open(NOTES_FILE, "a") as f:
+        with open(NOTES_FILE, "a", encoding="utf-8") as f:
             f.write(
                 f"## Step {step} ({action} helper)\nTask: {task}\nResult: {result}\n\n"
             )

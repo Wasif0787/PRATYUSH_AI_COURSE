@@ -2,7 +2,7 @@
 
 import sys
 
-import multi_agent
+import multiagent
 import single_agent
 from common import DEFAULT_QUERY
 
@@ -14,7 +14,7 @@ s_ans, s = single_agent.run(q)
 print("ANSWER:", s_ans, "\n")
 
 print("=== MULTI AGENT ===")
-m_ans, m = multi_agent.run(q)
+m_ans, m = multiagent.run(q)
 print("ANSWER:", m_ans, "\n")
 
 print("=== TOKEN COMPARISON ===")
